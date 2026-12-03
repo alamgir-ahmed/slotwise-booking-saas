@@ -28,8 +28,9 @@ export default async function Home() {
   return (
     <>
       <section className="border-b border-line bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-center">
-          <div>
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:items-start">
+          {/* Top-aligned so the headline doesn't move while live availability loads (no layout shift). */}
+          <div className="lg:pt-16">
             <h1 className="text-5xl font-extrabold leading-[1.02] sm:text-6xl">Appointment booking that never double-books.</h1>
             <p className="mt-5 max-w-xl text-lg text-ink-2">
               Slotwise lets clients book, move and cancel appointments themselves, while the studio runs services, hours and the calendar from one place. Try the live demo for Tidewater Physio, a fictional clinic.
