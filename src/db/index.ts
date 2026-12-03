@@ -4,6 +4,7 @@ import { drizzle as drizzleNeon, type NeonHttpDatabase } from "drizzle-orm/neon-
 import * as schema from "./schema";
 import { runMigrations } from "./migrate";
 import { seedDatabase } from "./seed";
+import { databaseUrl } from "./url";
 
 export type Db = NeonHttpDatabase<typeof schema>;
 
@@ -26,7 +27,7 @@ export function getDb(): Promise<Db> {
 }
 
 async function createDb(): Promise<Db> {
-  const url = process.env.DATABASE_URL;
+  const url = databaseUrl();
   if (!url) throw new Error("DATABASE_URL is not set. Copy .env.example to .env.local.");
 
   if (url.startsWith("pglite:")) {

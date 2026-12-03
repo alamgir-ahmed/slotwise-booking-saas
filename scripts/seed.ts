@@ -2,10 +2,11 @@ import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "../src/db/schema";
 import { runMigrations } from "../src/db/migrate";
+import { databaseUrl } from "../src/db/url";
 import { seedDatabase } from "../src/db/seed";
 
 // Usage: DATABASE_URL=postgres://... npm run db:seed   (replaces ALL data with the demo data)
-const url = process.env.DATABASE_URL;
+const url = databaseUrl();
 if (!url || url.startsWith("pglite:")) {
   console.log("seed: PGlite seeds itself on first start. Delete the .pglite folder to start fresh.");
   process.exit(0);
