@@ -5,7 +5,10 @@ Slotwise lets clients book, reschedule and cancel appointments online, and gives
 > Self-initiated portfolio project by Alamgir Ahmed. Not a client project. Tidewater Physio, its staff and its clients are fictional. Demo data resets every day.
 
 - **Live demo:** https://slotwise-booking-saas.vercel.app (one-click demo accounts on the home page)
-- **Case study:** [docs/CASE-STUDY.md](docs/CASE-STUDY.md)
+- **Portfolio case study:** https://portfolio-sigma-one-2gn0jugkzy.vercel.app/projects/slotwise-appointment-booking-saas
+- **Written case study:** [docs/CASE-STUDY.md](docs/CASE-STUDY.md)
+
+> **Demo limitations:** accounts and bookings are stored in a real Postgres database, but all demo data (including accounts created by visitors) resets every day. Notifications are in-app only (no email or SMS), and no payments are taken. Use example details only.
 
 ![Slotwise home page with live availability](docs/screenshots/desktop-landing.webp)
 
