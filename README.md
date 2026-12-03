@@ -7,6 +7,12 @@ Slotwise lets clients book, reschedule and cancel appointments online, and gives
 - **Live demo:** https://slotwise-booking-saas.vercel.app (one-click demo accounts on the home page)
 - **Case study:** [docs/CASE-STUDY.md](docs/CASE-STUDY.md)
 
+![Slotwise home page with live availability](docs/screenshots/desktop-landing.webp)
+
+| Booking | Studio calendar |
+|---|---|
+| ![Booking page](docs/screenshots/desktop-book.webp) | ![Admin week calendar](docs/screenshots/desktop-calendar-dialog.webp) |
+
 ## Features
 
 **Clients**
@@ -123,6 +129,7 @@ Integration and browser tests create accounts and bookings, so never point them 
 - Notifications are in-app only (no email/SMS), by design for a cost-free demo.
 - No payments; prices are shown and paid at the studio.
 - Browser tests run in Chromium only.
+- On the free tier the database sleeps when idle, so the first request after a quiet period can take several seconds.
 
 ## License
 

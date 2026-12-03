@@ -57,6 +57,8 @@ Next.js 16 (App Router, route handlers, proxy), React 19, TypeScript, Tailwind C
 
 Issues found by testing and fixed: reschedule strip treated the client's own day as full; admin "today" tile showed a date (field-name collision); private pages streamed a 200 before redirecting (now a real 307 via proxy); migration splitter tripped on a comment; contrast and accessible-name issues flagged by axe; a fully coloured card border.
 
+**Live checks (4 December 2026, production on Vercel + Neon):** home page loads live availability from Neon; demo client books, reschedules (current time marked) and cancels; a second booking for the same time via the API returns 409 `slot_taken`; the client gets 403 from an admin API and anonymous requests get 401; all three notifications appear; demo admin sees the client's cancellation; six admin pages load with one H1 and no horizontal overflow at 718 px; signed-out `/admin` redirects to sign-in; security headers, robots.txt and sitemap.xml present; the cron endpoint refuses requests without the secret (401).
+
 Not tested: Safari/Firefox, screen readers with real users, load beyond the concurrency test.
 
 ## 11. Live demo and code
@@ -64,4 +66,4 @@ Not tested: Safari/Firefox, screen readers with real users, load beyond the conc
 - Code: https://github.com/alamgir-ahmed/slotwise-booking-saas
 
 ## 12. Limitations and next steps
-Single calendar; in-app notifications only; no payments; demo data resets daily. Next: email reminders, staff calendars, deposits, calendar sync, audit history.
+Single calendar; in-app notifications only; no payments; demo data resets daily; on the free tier the first request after a quiet period can take several seconds while the database wakes. Next: email reminders, staff calendars, deposits, calendar sync, audit history.
