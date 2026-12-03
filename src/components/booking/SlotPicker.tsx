@@ -24,6 +24,7 @@ export function SlotPicker({
   onChange,
   initialDate,
   refreshKey = 0,
+  slotsMinHeight = "min-h-48",
 }: {
   serviceId: string;
   timezone: string;
@@ -35,6 +36,8 @@ export function SlotPicker({
   onChange: (startIso: string | null) => void;
   initialDate?: DateKey;
   refreshKey?: number;
+  /** Space reserved for the time grid, so content below doesn't jump while times load. */
+  slotsMinHeight?: string;
 }) {
   const today = useMemo(() => todayIn(timezone), [timezone]);
   const [stripStart, setStripStart] = useState<DateKey>(initialDate ?? today);
@@ -129,13 +132,13 @@ export function SlotPicker({
             >
               <span className={`text-[0.7rem] font-semibold ${selected ? "text-white/85" : "text-ink-3"}`}>{formatDateKey(d, { weekday: "short" })}</span>
               <span className="font-display text-xl font-bold leading-tight tabular">{formatDateKey(d, { day: "numeric" })}</span>
-              <span className={`text-[0.68rem] leading-tight ${selected ? "text-white/90" : ""}`}>{sub}</span>
+              <span className={`block min-h-[1.1rem] text-[0.68rem] leading-tight ${selected ? "text-white/90" : ""}`}>{sub}</span>
             </button>
           );
         })}
       </div>
 
-      <div className="mt-5 min-h-48" aria-live="polite" aria-busy={slots === null}>
+      <div className={`mt-5 ${slotsMinHeight}`} aria-live="polite" aria-busy={slots === null}>
         {error ? (
           <p className="text-sm text-danger">{error}</p>
         ) : slots === null ? (

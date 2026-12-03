@@ -37,7 +37,7 @@ export function LiveSlots({ services, timezone, maxDaysAhead, businessName }: { 
         ))}
       </select>
       <div className="mt-4">
-        <SlotPicker key={serviceId} serviceId={serviceId} timezone={timezone} maxDaysAhead={maxDaysAhead} value={start} onChange={setStart} />
+        <SlotPicker key={serviceId} serviceId={serviceId} timezone={timezone} maxDaysAhead={maxDaysAhead} value={start} onChange={setStart} slotsMinHeight="min-h-[26rem]" />
       </div>
       <button
         type="button"
