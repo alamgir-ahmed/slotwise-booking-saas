@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Slotwise design tokens
+   Canvas is a cool grey, not paper-cream; the brand colour is a deep
+   harbour teal; marigold is reserved for "your selected time".
+   Hatched stripes always mean "taken".
+---------------------------------------------------------------- */
+@theme {
+  --color-canvas: #f2f4f7;
+  --color-surface: #ffffff;
+  --color-sunk: #e9edf2;
+  --color-ink: #18202e;
+  --color-ink-2: #465163;
+  --color-ink-3: #5a6476;
+  --color-line: #d7dde6;
+  --color-line-strong: #b9c2cf;
+
+  --color-harbor: #0f5c6e;
+  --color-harbor-600: #0b4a59;
+  --color-harbor-50: #e2eff2;
+  --color-harbor-100: #c5e0e6;
+  --color-marigold: #f4b43a;
+  --color-marigold-50: #fdf1d8;
+  --color-fern: #256b3f;
+  --color-fern-50: #e2f1e7;
+  --color-plum: #6b3f8a;
+  --color-plum-50: #efe6f5;
+  --color-coral: #b8492f;
+  --color-coral-50: #f8e6e1;
+  --color-danger: #b3261e;
+  --color-danger-50: #fbe9e7;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-chip: 8px;
+  --radius-control: 10px;
+  --radius-panel: 16px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--color-harbor-100); }
+  dialog::backdrop { background: rgb(24 32 46 / 0.45); }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-control px-4 min-h-11 text-[0.95rem] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-55 whitespace-nowrap;
+}
+
+@layer components {
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* The signature: taken time is hatched, like a struck-out ledger line. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--color-line) 0 2px,
+      transparent 2px 7px
+    );
+  }
+
+  .panel {
+    @apply bg-surface border border-line rounded-panel;
+  }
+
+  .btn-primary { @apply btn bg-harbor text-white hover:bg-harbor-600; }
+  .btn-secondary { @apply btn bg-surface text-ink border border-line-strong hover:bg-sunk; }
+  .btn-ghost { @apply btn text-ink-2 hover:bg-sunk hover:text-ink; }
+  .btn-danger { @apply btn bg-danger text-white hover:brightness-95; }
+  .btn-sm { @apply min-h-9 px-3 text-sm; }
+
+  .input {
+    @apply w-full rounded-control border border-line-strong bg-surface px-3 min-h-11 text-ink placeholder:text-ink-3 transition-colors;
+  }
+  .input:focus-visible { outline-offset: 0; border-color: var(--color-harbor); }
+  .input[aria-invalid="true"] { @apply border-danger; }
+
+  .label { @apply block text-sm font-semibold text-ink mb-1.5; }
+  .hint { @apply text-sm text-ink-3 mt-1.5; }
+  .field-error { @apply text-sm text-danger mt-1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
