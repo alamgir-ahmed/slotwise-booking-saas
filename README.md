@@ -105,7 +105,7 @@ Integration and browser tests create accounts and bookings, so never point them 
 1. Import the repository in Vercel (Framework preset: Next.js, Root Directory: `./`).
 2. Add a Neon Postgres database from the Vercel **Storage** tab (Free plan) and connect it to the project; this sets `DATABASE_URL`.
 3. Add environment variables: `DEMO_MODE=true` and `CRON_SECRET` (a long random string).
-4. Deploy. The `vercel-build` script runs migrations before `next build`. Seed once with `DATABASE_URL=… npm run db:seed`, or call `/api/cron/reset-demo` with the cron secret.
+4. Deploy. The `vercel-build` script runs migrations, seeds the demo data if the database is empty, then runs `next build`.
 
 ## Environment variables
 
