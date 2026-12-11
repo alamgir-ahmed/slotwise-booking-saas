@@ -45,6 +45,31 @@ describe("computeDaySlots", () => {
     expect(times(base())).toEqual(["09:00", "09:30", "10:00", "10:30", "11:00"]);
   });
 
+  it("does not offer a start whose buffer would run past closing", () => {
+    // 45 min + 15 min buffer, open until 12:00: 11:15 fits the service (ends 12:00) but its buffer would end 12:15.
+    const input = base({ durationMinutes: 45, bufferMinutes: 15, stepMinutes: 15 });
+    expect(times(input)).not.toContain("11:15");
+    expect(times(input).at(-1)).toBe("11:00");
+  });
+
+  it("offers a start whose buffer ends exactly at closing", () => {
+    // 11:00 + 45 min service + 15 min buffer = 12:00, the closing time.
+    const day = computeDaySlots(base({ durationMinutes: 45, bufferMinutes: 15, stepMinutes: 15 }));
+    const last = day.slots.at(-1)!;
+    expect(last.start.toISOString()).toBe(zonedInstant("2027-03-01", 11 * 60, TZ).toISOString());
+    expect(last.end.toISOString()).toBe(zonedInstant("2027-03-01", 11 * 60 + 45, TZ).toISOString());
+  });
+
+  it("never lets a service or its buffer cross a lunch break", () => {
+    // Open 09:00–12:00 and 13:00–15:00; 60 min + 15 min buffer.
+    const input = base({
+      hours: [{ weekday: 1, startMinute: 540, endMinute: 720 }, { weekday: 1, startMinute: 780, endMinute: 900 }],
+      bufferMinutes: 15,
+    });
+    // 10:30 would end at 11:30 + buffer 11:45: fine. 11:00 would end at 12:00 with its buffer in the break: not offered.
+    expect(times(input)).toEqual(["09:00", "09:30", "10:00", "10:30", "13:00", "13:30"]);
+  });
+
   it("supports split days (lunch break)", () => {
     const input = base({ hours: [{ weekday: 1, startMinute: 540, endMinute: 600 }, { weekday: 1, startMinute: 660, endMinute: 720 }] });
     expect(times(input)).toEqual(["09:00", "11:00"]);
@@ -52,9 +77,11 @@ describe("computeDaySlots", () => {
 
   it("marks slots that overlap an appointment as taken, including the buffer", () => {
     const busy = [{ start: zonedInstant("2027-03-01", 600, TZ), end: zonedInstant("2027-03-01", 660, TZ) }]; // 10–11
-    expect(times(base({ busy }), "open")).toEqual(["09:00", "11:00"]);
+    // Open until 12:15 so the 11:00 slot's buffer still fits before closing.
+    const hours = [{ weekday: 1, startMinute: 540, endMinute: 735 }];
+    expect(times(base({ busy, hours }), "open")).toEqual(["09:00", "11:00"]);
     // With a 15-minute buffer, 09:00 (blocks until 10:15) now collides with 10:00.
-    expect(times(base({ busy, bufferMinutes: 15 }), "open")).toEqual(["11:00"]);
+    expect(times(base({ busy, hours, bufferMinutes: 15 }), "open")).toEqual(["11:00"]);
   });
 
   it("treats ranges as half-open: back-to-back is allowed", () => {

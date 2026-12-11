@@ -77,8 +77,11 @@ export function computeDaySlots(input: SlotInput): DaySlots {
   const seen = new Set<number>();
   const slots: Slot[] = [];
 
+  // The service and its cleanup buffer must both finish inside the same opening-hours range,
+  // so cleanup never spills into a break or past closing time.
+  const blockMinutes = input.durationMinutes + input.bufferMinutes;
   for (const h of intervals) {
-    for (let m = h.startMinute; m + input.durationMinutes <= h.endMinute; m += step) {
+    for (let m = h.startMinute; m + blockMinutes <= h.endMinute; m += step) {
       const start = zonedInstant(dateKey, m, timezone);
       if (seen.has(start.getTime())) continue; // overlapping hour rows or a DST repeat
       seen.add(start.getTime());
